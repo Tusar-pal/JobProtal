@@ -1,15 +1,19 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import React from "react"
+import { Routes,Route } from "react-router-dom"
+import Home from "./pages/Home"
+import ApplyJob from "./pages/ApplyJob"
+import Application from "./pages/Application"
 
 function App() {
   
 
   return (
     <div>
-      Final year project
+      <Routes>
+        <Route path="/" element={<Home/>}/>
+        <Route path="/apply-job/:id" element={<ApplyJob/>}/>
+        <Route path="/applications" element={<Application/>}/>
+      </Routes>
     </div>
   )
 }
