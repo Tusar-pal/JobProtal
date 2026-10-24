@@ -47,7 +47,6 @@ const Hero = () => {
 
           {/* Eyebrow */}
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-medium tracking-wide text-slate-200">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Your journey to a better career starts here
           </div>
 

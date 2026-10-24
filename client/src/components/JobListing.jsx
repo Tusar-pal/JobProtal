@@ -1,10 +1,13 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { AppContext } from "../context/AppContext";
 import { assets, JobCategories, JobLocations } from "../assets/assets";
 import JobCard from "./JobCard";
 
 const JobListing = () => {
   const { searchFilter, setSearchFilter, jobs = [] } = useContext(AppContext);
+
+  const [showFilter, setShowFilter] = useState(false)
+  const [currentPage, setCurrentPage] = useState(1)
 
   return (
     <div className="min-h-screen w-full bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
@@ -98,8 +101,17 @@ const JobListing = () => {
             </div>
           </div>
 
+          <button
+            onClick={(e) => setShowFilter((prev) => !prev)}
+            className="px-6 py-1.5 rounded border border-gray-400 lg:hidden"
+          >
+            {showFilter ? "Close" : "Filters"}
+          </button>
+
           {/* Job Categories */}
-          <div className="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 lg:block">
+          <div
+            className={`${showFilter ? "block" : "hidden"} rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 lg:block`}
+          >
             <div className="mb-5 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
                 <svg
@@ -149,7 +161,9 @@ const JobListing = () => {
           </div>
 
           {/* Job Locations */}
-          <div className="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 lg:block">
+          <div
+            className={`${showFilter ? "block" : "hidden"} rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 lg:block`}
+          >
             <div className="mb-5 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
                 <svg
@@ -201,7 +215,10 @@ const JobListing = () => {
         </aside>
 
         {/* ================= JOB LISTINGS ================= */}
-        <section className="w-full min-w-0 lg:w-3/4" aria-labelledby="job-list">
+        <section
+          className="w-full min-w-0 lg:w-3/4"
+          aria-labelledby="#job-list"
+        >
           {/* Header */}
           <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -214,7 +231,7 @@ const JobListing = () => {
               </div>
 
               <h2
-                id="job-list"
+                id="#job-list"
                 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl"
               >
                 Latest Jobs
@@ -226,7 +243,6 @@ const JobListing = () => {
                 career move.
               </p>
             </div>
-
           </div>
 
           {/* Divider */}
@@ -235,9 +251,11 @@ const JobListing = () => {
           {/* Jobs Grid / Empty State */}
           {jobs.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {jobs.map((job, index) => (
-                <JobCard key={job._id || index} job={job} />
-              ))}
+              {jobs
+                .slice((currentPage - 1) * 6, currentPage * 6)
+                .map((job, index) => (
+                  <JobCard key={job._id || index} job={job} />
+                ))}
             </div>
           ) : (
             <div className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900">
@@ -282,6 +300,64 @@ const JobListing = () => {
                   Clear search
                 </button>
               )}
+            </div>
+          )}
+
+          {/* Pagination */}
+          {/* Pagination */}
+          {jobs.length > 0 && (
+            <div className="mt-10 flex items-center justify-center gap-2">
+              {/* Previous */}
+              <a
+                href="#job-list"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCurrentPage((prev) => Math.max(prev - 1, 1));
+                }}
+                className={`flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white transition hover:border-blue-500 hover:bg-blue-600 dark:border-gray-700 dark:bg-slate-900 dark:hover:bg-blue-600 ${
+                  currentPage === 1 ? "pointer-events-none opacity-40" : ""
+                }`}
+              >
+                <img
+                  src={assets.left_arrow_icon}
+                  alt="Previous"
+                  className="w-4"
+                />
+              </a>
+
+              {Array.from({ length: Math.ceil(jobs.length / 6) }).map(
+                (_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentPage(index + 1)}
+                    className={`h-10 w-10 rounded-full text-sm font-semibold transition ${
+                      currentPage === index + 1
+                        ? "bg-blue-600 text-white shadow-md shadow-blue-500/30"
+                        : "text-gray-600 hover:bg-blue-100 dark:text-gray-300 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    {index + 1}
+                  </button>
+                ),
+              )}
+
+              {/* Next */}
+              <a
+                href="#job-list"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCurrentPage((prev) =>
+                    Math.min(prev + 1, Math.ceil(jobs.length / 6)),
+                  );
+                }}
+                className={`flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white transition hover:border-blue-500 hover:bg-blue-600 dark:border-gray-700 dark:bg-slate-900 dark:hover:bg-blue-600 ${
+                  currentPage === Math.ceil(jobs.length / 6)
+                    ? "pointer-events-none opacity-40"
+                    : ""
+                }`}
+              >
+                <img src={assets.right_arrow_icon} alt="Next" className="w-4" />
+              </a>
             </div>
           )}
         </section>
