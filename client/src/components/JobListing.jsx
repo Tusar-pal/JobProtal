@@ -4,212 +4,288 @@ import { assets, JobCategories, JobLocations } from "../assets/assets";
 import JobCard from "./JobCard";
 
 const JobListing = () => {
-  const { isSearched, searchFilter, setSearchFilter,jobs } = useContext(AppContext);
+  const { searchFilter, setSearchFilter, jobs = [] } = useContext(AppContext);
 
   return (
-    <div className="container mx-auto px-4 2xl:px-20 my-8 flex flex-col lg:flex-row max-lg:space-y-8 py-8">
-      {/* Sidebar */}
-      <div className="w-full lg:w-1/4 bg-white px-4">
-        {/* Current Search */}
-
-        {/* Current Search */}
-        <div className="mb-7 bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-50">
-              <img src={assets.search_icon} alt="Search" className="w-5 h-5" />
-            </div>
-
-            <div>
-              <h3 className="text-base font-semibold text-gray-800">
-                Current Search
-              </h3>
-              <p className="text-xs text-gray-400 mt-0.5">
-                Your selected job preferences
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2.5">
-            {searchFilter.title && (
-              <span className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 border border-blue-200 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-blue-100">
-                <span>{searchFilter.title}</span>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSearchFilter((prev) => ({
-                      ...prev,
-                      title: "",
-                    }))
-                  }
-                  className="flex items-center justify-center rounded-full hover:bg-blue-200 p-0.5"
-                  aria-label="Remove job title"
-                >
-                  <img src={assets.cross_icon} alt="" className="w-3 h-3" />
-                </button>
-              </span>
-            )}
-
-            {searchFilter.location && (
-              <span className="inline-flex items-center gap-2 bg-green-50 text-green-700 border border-green-200 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-green-100">
-                <span>{searchFilter.location}</span>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSearchFilter((prev) => ({
-                      ...prev,
-                      location: "",
-                    }))
-                  }
-                  className="flex items-center justify-center rounded-full hover:bg-green-200 p-0.5"
-                  aria-label="Remove location"
-                >
-                  <img src={assets.cross_icon} alt="" className="w-3 h-3" />
-                </button>
-              </span>
-            )}
-
-            {!searchFilter.title && !searchFilter.location && (
-              <div className="w-full flex items-center gap-3 bg-gray-50 border border-dashed border-gray-300 rounded-xl p-4">
-                <div className="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center">
-                  <img
-                    src={assets.search_icon}
-                    alt=""
-                    className="w-4 h-4 opacity-50"
-                  />
-                </div>
-
-                <div>
-                  <p className="text-sm font-medium text-gray-600">
-                    No filters selected
-                  </p>
-                  <p className="text-xs text-gray-400 mt-1">
-                    Search by job title or location to get started.
-                  </p>
-                </div>
+    <div className="min-h-screen w-full bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+      <div className="container mx-auto my-0 flex flex-col gap-8 px-4 py-8 sm:py-10 lg:flex-row 2xl:px-20">
+        {/* ================= SIDEBAR ================= */}
+        <aside className="w-full shrink-0 space-y-6 lg:w-1/4">
+          {/* Current Search */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950">
+                <img
+                  src={assets.search_icon}
+                  alt=""
+                  className="h-5 w-5 object-contain"
+                />
               </div>
-            )}
-          </div>
-        </div>
 
-        {/* Category Filter */}
-
-        {/* Search by Categories */}
-        <div className="hidden lg:block bg-white rounded-2xl border border-gray-200 p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.8}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 5h16M7 12h10m-7 7h4"
-                />
-              </svg>
+              <div>
+                <h3 className="text-base font-semibold text-slate-800 dark:text-white">
+                  Current Search
+                </h3>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Your job preferences
+                </p>
+              </div>
             </div>
 
+            <div className="flex flex-wrap gap-2">
+              {searchFilter.title && (
+                <span className="inline-flex max-w-full items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-300">
+                  <span className="break-all">{searchFilter.title}</span>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSearchFilter((prev) => ({
+                        ...prev,
+                        title: "",
+                      }))
+                    }
+                    className="shrink-0 rounded-full p-1 transition-colors hover:bg-blue-100 dark:hover:bg-blue-900"
+                    aria-label="Remove job title"
+                  >
+                    <img src={assets.cross_icon} alt="" className="h-3 w-3" />
+                  </button>
+                </span>
+              )}
+
+              {searchFilter.location && (
+                <span className="inline-flex max-w-full items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
+                  <span className="break-all">{searchFilter.location}</span>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSearchFilter((prev) => ({
+                        ...prev,
+                        location: "",
+                      }))
+                    }
+                    className="shrink-0 rounded-full p-1 transition-colors hover:bg-emerald-100 dark:hover:bg-emerald-900"
+                    aria-label="Remove location"
+                  >
+                    <img src={assets.cross_icon} alt="" className="h-3 w-3" />
+                  </button>
+                </span>
+              )}
+
+              {!searchFilter.title && !searchFilter.location && (
+                <div className="w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+                      <img
+                        src={assets.search_icon}
+                        alt=""
+                        className="h-4 w-4 object-contain opacity-60"
+                      />
+                    </div>
+
+                    <div>
+                      <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                        No filters selected
+                      </p>
+                      <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                        Search by job title or location to get started.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Job Categories */}
+          <div className="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 lg:block">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M4 5h16M7 12h10m-7 7h4"
+                  />
+                </svg>
+              </div>
+
+              <div>
+                <h3 className="text-base font-semibold text-slate-800 dark:text-white">
+                  Job Categories
+                </h3>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Explore your interests
+                </p>
+              </div>
+            </div>
+
+            <ul className="space-y-1">
+              {JobCategories.map((category) => (
+                <li key={category}>
+                  <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-3 transition-colors hover:border-blue-100 hover:bg-blue-50 dark:hover:border-slate-700 dark:hover:bg-slate-800">
+                    <input
+                      type="checkbox"
+                      name="category"
+                      value={category}
+                      className="h-4 w-4 cursor-pointer accent-blue-600"
+                    />
+
+                    <span className="text-sm text-slate-600 transition-colors group-hover:text-blue-700 dark:text-slate-300 dark:group-hover:text-blue-400">
+                      {category}
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Job Locations */}
+          <div className="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 lg:block">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
+                  />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </div>
+
+              <div>
+                <h3 className="text-base font-semibold text-slate-800 dark:text-white">
+                  Job Location
+                </h3>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Find opportunities near you
+                </p>
+              </div>
+            </div>
+
+            <ul className="space-y-1">
+              {JobLocations.map((location) => (
+                <li key={location}>
+                  <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-3 transition-colors hover:border-indigo-100 hover:bg-indigo-50 dark:hover:border-slate-700 dark:hover:bg-slate-800">
+                    <input
+                      type="checkbox"
+                      name="location"
+                      value={location}
+                      className="h-4 w-4 cursor-pointer accent-blue-600"
+                    />
+
+                    <span className="text-sm text-slate-600 transition-colors group-hover:text-indigo-700 dark:text-slate-300 dark:group-hover:text-indigo-400">
+                      {location}
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        {/* ================= JOB LISTINGS ================= */}
+        <section className="w-full min-w-0 lg:w-3/4" aria-labelledby="job-list">
+          {/* Header */}
+          <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h4 className="text-base font-bold text-gray-800">
-                Job Categories
-              </h4>
-              <p className="text-xs text-gray-400 mt-0.5">
-                Explore your interests
+              <div className="mb-3 flex items-center gap-2">
+                <span className="h-1 w-7 rounded-full bg-blue-600" />
+
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
+                  Explore opportunities
+                </span>
+              </div>
+
+              <h2
+                id="job-list"
+                className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl"
+              >
+                Latest Jobs
+                <span className="ml-1 text-blue-600 dark:text-blue-400">.</span>
+              </h2>
+
+              <p className="mt-2 max-w-lg text-sm leading-6 text-slate-500 dark:text-slate-400 sm:text-base">
+                Discover new opportunities and find the right role for your next
+                career move.
               </p>
             </div>
+
           </div>
 
-          <ul className="space-y-2">
-            {JobCategories.map((category, index) => (
-              <li key={index}>
-                <label className="group flex items-center gap-3 p-3 rounded-xl cursor-pointer border border-transparent hover:border-blue-100 hover:bg-blue-50/70 transition-all duration-200">
-                  <input
-                    type="checkbox"
-                    name="category"
-                    value={category}
-                    className="w-4 h-4 accent-blue-600 cursor-pointer"
-                  />
+          {/* Divider */}
+          <div className="mb-6 h-px bg-slate-200 dark:bg-slate-800" />
 
-                  <span className="text-sm text-gray-600 group-hover:text-blue-700 font-medium transition-colors">
-                    {category}
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Search by Location */}
-        <div className="hidden lg:block bg-white rounded-2xl border border-gray-200 p-5 mt-6 shadow-sm hover:shadow-md transition-shadow duration-300">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-purple-50 text-purple-600">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.8}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
-                />
-                <circle cx="12" cy="10" r="2.5" />
-              </svg>
+          {/* Jobs Grid / Empty State */}
+          {jobs.length > 0 ? (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {jobs.map((job, index) => (
+                <JobCard key={job._id || index} job={job} />
+              ))}
             </div>
+          ) : (
+            <div className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900">
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 dark:bg-slate-800">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-8 w-8 text-blue-600 dark:text-blue-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="m16 16 4 4"
+                  />
+                </svg>
+              </div>
 
-            <div>
-              <h4 className="text-base font-bold text-gray-800">
-                Job Location
-              </h4>
-              <p className="text-xs text-gray-400 mt-0.5">
-                Find opportunities near you
+              <h3 className="text-lg font-semibold text-slate-800 dark:text-white">
+                No jobs found
+              </h3>
+
+              <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
+                Try changing your search keywords or location to explore more
+                opportunities.
               </p>
+
+              {(searchFilter.title || searchFilter.location) && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSearchFilter({
+                      title: "",
+                      location: "",
+                    })
+                  }
+                  className="mt-5 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+                >
+                  Clear search
+                </button>
+              )}
             </div>
-          </div>
-
-          <ul className="space-y-2">
-            {JobLocations.map((location, index) => (
-              <li key={index}>
-                <label className="group flex items-center gap-3 p-3 rounded-xl cursor-pointer border border-transparent hover:border-purple-100 hover:bg-purple-50/70 transition-all duration-200">
-                  <input
-                    type="checkbox"
-                    name="location"
-                    value={location}
-                    className="w-4 h-4 accent-purple-600 cursor-pointer"
-                  />
-
-                  <span className="text-sm text-gray-600 group-hover:text-purple-700 font-medium transition-colors">
-                    {location}
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ul>
-        </div>
+          )}
+        </section>
       </div>
-
-      {/* Job Listings */}
-
-      <section className="w-full lg:w-3/4 text-gray-800 max-lg:px-4">
-        <h3 className="font-medium text-3xl py-2" id="job-list">
-          Latest jobs
-        </h3>
-        <p className="mb-8">Get your desired job from top companies</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            {jobs.map((job,index)=>(
-                <JobCard key={index} job={job} />
-            ))}
-        </div>
-      </section>
     </div>
   );
 };
