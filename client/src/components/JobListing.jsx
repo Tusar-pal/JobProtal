@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { AppContext } from "../context/AppContext";
 import { assets, JobCategories, JobLocations } from "../assets/assets";
 import JobCard from "./JobCard";
@@ -6,8 +6,64 @@ import JobCard from "./JobCard";
 const JobListing = () => {
   const { searchFilter, setSearchFilter, jobs = [] } = useContext(AppContext);
 
-  const [showFilter, setShowFilter] = useState(false)
-  const [currentPage, setCurrentPage] = useState(1)
+  const [showFilter, setShowFilter] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const [filteredJobs, setFilteredJobs] = useState(jobs);
+
+ 
+const [selectedCategories, setSelectedCategories] = useState([]);
+const [selectedLocations, setSelectedLocations] = useState([]);
+
+const handleCategoryChange = (category) => {
+  setSelectedCategories((prev) =>
+    prev.includes(category)
+      ? prev.filter((item) => item !== category)
+      : [...prev, category],
+  );
+};
+
+const handleLocationsChange = (location) => {
+  setSelectedLocations((prev) =>
+    prev.includes(location)
+      ? prev.filter((item) => item !== location)
+      : [...prev, location],
+  );
+};
+
+
+
+  useEffect(() => {
+    const matchesCategory = (job) =>
+      selectedCategories.length === 0 ||
+      selectedCategories.includes(job.category);
+
+    const matchesLocation = (job) =>
+      selectedLocations.length === 0 ||
+      selectedLocations.includes(job.location);
+
+    const matchesTitle = (job) =>
+      searchFilter.title === "" ||
+      job.title.toLowerCase().includes(searchFilter.title.toLowerCase());
+
+    const matchesSearchLocations = (job) =>
+      searchFilter.location === "" ||
+      job.location.toLowerCase().includes(searchFilter.location.toLowerCase());
+
+    const newFilterJobs = jobs
+      .slice()
+      .reverse()
+      .filter(
+        (job) =>
+          matchesCategory(job) &&
+          matchesLocation(job) &&
+          matchesTitle(job) &&
+          matchesSearchLocations(job),
+      );
+
+      setFilteredJobs(newFilterJobs)
+      setCurrentPage(1)
+  }, [jobs,selectedCategories,selectedLocations,searchFilter]);
 
   return (
     <div className="min-h-screen w-full bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
@@ -143,15 +199,20 @@ const JobListing = () => {
             <ul className="space-y-1">
               {JobCategories.map((category) => (
                 <li key={category}>
-                  <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-3 transition-colors hover:border-blue-100 hover:bg-blue-50 dark:hover:border-slate-700 dark:hover:bg-slate-800">
+                  <label
+                    key={category}
+                    className="group flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-3 transition-colors hover:border-blue-100 hover:bg-blue-50 dark:hover:border-slate-700 dark:hover:bg-slate-800"
+                  >
                     <input
                       type="checkbox"
                       name="category"
                       value={category}
-                      className="h-4 w-4 cursor-pointer accent-blue-600"
+                      checked={selectedCategories.includes(category)}
+                      onChange={() => handleCategoryChange(category)}
+                      className="h-4 w-4 shrink-0 cursor-pointer accent-blue-600"
                     />
 
-                    <span className="text-sm text-slate-600 transition-colors group-hover:text-blue-700 dark:text-slate-300 dark:group-hover:text-blue-400">
+                    <span className="cursor-pointer text-sm text-slate-600 dark:text-slate-300">
                       {category}
                     </span>
                   </label>
@@ -202,6 +263,8 @@ const JobListing = () => {
                       name="location"
                       value={location}
                       className="h-4 w-4 cursor-pointer accent-blue-600"
+                      onChange={() => handleLocationsChange(location)}
+                      checked={selectedLocations.includes(location)}
                     />
 
                     <span className="text-sm text-slate-600 transition-colors group-hover:text-indigo-700 dark:text-slate-300 dark:group-hover:text-indigo-400">
@@ -251,7 +314,7 @@ const JobListing = () => {
           {/* Jobs Grid / Empty State */}
           {jobs.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {jobs
+              {filteredJobs
                 .slice((currentPage - 1) * 6, currentPage * 6)
                 .map((job, index) => (
                   <JobCard key={job._id || index} job={job} />
@@ -304,8 +367,7 @@ const JobListing = () => {
           )}
 
           {/* Pagination */}
-          {/* Pagination */}
-          {jobs.length > 0 && (
+          {filteredJobs.length > 0 && (
             <div className="mt-10 flex items-center justify-center gap-2">
               {/* Previous */}
               <a
@@ -325,7 +387,7 @@ const JobListing = () => {
                 />
               </a>
 
-              {Array.from({ length: Math.ceil(jobs.length / 6) }).map(
+              {Array.from({ length: Math.ceil(filteredJobs.length / 6) }).map(
                 (_, index) => (
                   <button
                     key={index}
@@ -347,7 +409,7 @@ const JobListing = () => {
                 onClick={(e) => {
                   e.preventDefault();
                   setCurrentPage((prev) =>
-                    Math.min(prev + 1, Math.ceil(jobs.length / 6)),
+                    Math.min(prev + 1, Math.ceil(filteredJobs.length / 6)),
                   );
                 }}
                 className={`flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white transition hover:border-blue-500 hover:bg-blue-600 dark:border-gray-700 dark:bg-slate-900 dark:hover:bg-blue-600 ${

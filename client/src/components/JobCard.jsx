@@ -13,6 +13,7 @@ import {
   Settings,
   Globe,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const jobIcons = [
   { keywords: ["cloud", "devops", "aws"], icon: Cloud },
@@ -45,6 +46,8 @@ const JobCard = ({ job }) => {
     : "No job description available.";
 
   const JobIcon = getJobIcon(job.title);
+
+  const navigate = useNavigate()
 
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:p-6">
@@ -85,6 +88,9 @@ const JobCard = ({ job }) => {
       <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-700">
         <div className="flex gap-3">
           <button
+            onClick={() => {
+              navigate(`/apply-job/${job._id}`); scrollTo(0,0)
+            }}
             type="button"
             className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
           >
@@ -92,6 +98,9 @@ const JobCard = ({ job }) => {
           </button>
 
           <button
+            onClick={() => {
+              navigate(`/apply-job/${job._id}`); scrollTo(0, 0);
+            }}
             type="button"
             className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-white dark:text-blue-600 dark:hover:bg-slate-100"
           >
