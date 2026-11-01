@@ -103,7 +103,7 @@ Follow these steps to run the project locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Tusar-pal/JobProtal.git
 ```
 
 ### 2. Navigate to the Project Directory
@@ -128,6 +128,10 @@ npm install
 
 ```bash
 npm run dev
+```
+### Live URL
+```bash
+https://job-protal-khaki.vercel.app/
 ```
 
 Open the local URL displayed in your terminal to view the application in your browser.
@@ -191,6 +195,7 @@ This project is being developed collaboratively as part of our college academic 
 This project is developed for educational and academic purposes.
 
 ---
+
 
 <p align="center">
   <b>🚀 JobPortal – Connecting Talent with Opportunities</b>
