@@ -252,7 +252,7 @@ export const jobsData = [
         </ol>`,
         salary: 61000,
         date: 1729681667114,
-        category: "Designing",
+        category: "Design",
     },
     {
         _id: '4',

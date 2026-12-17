@@ -248,28 +248,76 @@ const ApplyJob = () => {
                 )}
               </section>
 
-              {/* Apply CTA */}
-              <section
-                id="apply"
-                className="scroll-mt-24 rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 p-6 sm:p-8 dark:border-slate-800 dark:from-slate-900 dark:to-slate-900"
-              >
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Interested in this position?
-                </h2>
+              
+{/* Application Form */}
+<section
+  id="apply"
+  className="scroll-mt-24 rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 p-6 sm:p-8 dark:border-slate-800 dark:from-slate-900 dark:to-slate-900"
+>
+  <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+    Apply for this Job
+  </h2>
 
-                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                  Take the next step towards your career. Apply for this
-                  opportunity and showcase your skills.
-                </p>
+  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+    Fill in your details to apply for this opportunity.
+  </p>
 
-                <a
-                  href="#apply"
-                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
-                >
-                  Apply for this Job
-                  <span aria-hidden="true">→</span>
-                </a>
-              </section>
+  <form
+    className="mt-6 space-y-4"
+    onSubmit={(e) => {
+      e.preventDefault();
+      alert("Application received! Backend integration is pending.");
+    }}
+  >
+    <div>
+      <label className="mb-1 block text-sm font-medium">Full Name</label>
+      <input
+        type="text"
+        required
+        placeholder="Enter your full name"
+        className="w-full rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+      />
+    </div>
+
+    <div>
+      <label className="mb-1 block text-sm font-medium">Email Address</label>
+      <input
+        type="email"
+        required
+        placeholder="Enter your email"
+        className="w-full rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+      />
+    </div>
+
+    <div>
+      <label className="mb-1 block text-sm font-medium">Phone Number</label>
+      <input
+        type="tel"
+        required
+        placeholder="Enter your phone number"
+        className="w-full rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+      />
+    </div>
+
+    <div>
+      <label className="mb-1 block text-sm font-medium">Resume URL</label>
+      <input
+        type="url"
+        required
+        placeholder="Paste your resume link"
+        className="w-full rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+      />
+    </div>
+
+    <button
+      type="submit"
+      className="rounded-xl bg-blue-600 px-7 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+    >
+      Submit Application →
+    </button>
+  </form>
+</section>
+
             </div>
 
             {/* Related Jobs Sidebar */}

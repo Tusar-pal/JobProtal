@@ -312,7 +312,7 @@ const handleLocationsChange = (location) => {
           <div className="mb-6 h-px bg-slate-200 dark:bg-slate-800" />
 
           {/* Jobs Grid / Empty State */}
-          {jobs.length > 0 ? (
+          {filteredJobs.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {filteredJobs
                 .slice((currentPage - 1) * 6, currentPage * 6)
@@ -413,7 +413,7 @@ const handleLocationsChange = (location) => {
                   );
                 }}
                 className={`flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white transition hover:border-blue-500 hover:bg-blue-600 dark:border-gray-700 dark:bg-slate-900 dark:hover:bg-blue-600 ${
-                  currentPage === Math.ceil(jobs.length / 6)
+                  currentPage === Math.ceil(filteredJobs.length / 6)
                     ? "pointer-events-none opacity-40"
                     : ""
                 }`}
