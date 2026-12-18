@@ -1,4 +1,3 @@
-
 import React, { useContext, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
@@ -10,6 +9,7 @@ const ApplyJob = () => {
   const { jobs = [] } = useContext(AppContext);
 
   const [jobData, setJobData] = useState(null);
+  
 
   useEffect(() => {
     const job = jobs.find((item) => item._id === id);
@@ -139,13 +139,7 @@ const ApplyJob = () => {
                 </div>
 
                 <div className="flex shrink-0 flex-col gap-3 md:items-end">
-                  <a
-                    href="#apply"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-200 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md dark:shadow-none"
-                  >
-                    Apply Now
-                    <span aria-hidden="true">→</span>
-                  </a>
+                  
 
                   <p className="text-xs text-slate-400">
                     {jobData.createdAt
@@ -247,77 +241,15 @@ const ApplyJob = () => {
                   </p>
                 )}
               </section>
-
-              
-{/* Application Form */}
-<section
-  id="apply"
-  className="scroll-mt-24 rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 p-6 sm:p-8 dark:border-slate-800 dark:from-slate-900 dark:to-slate-900"
->
-  <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-    Apply for this Job
-  </h2>
-
-  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-    Fill in your details to apply for this opportunity.
-  </p>
-
-  <form
-    className="mt-6 space-y-4"
-    onSubmit={(e) => {
-      e.preventDefault();
-      alert("Application received! Backend integration is pending.");
-    }}
+   {/* COMMAND: Open Application Form in a new page */}
+<div className="flex justify-center py-8">
+  <Link
+    to={`/application-form/${jobData._id}`}
+    className="rounded-xl bg-blue-600 px-12 py-4 text-base font-bold text-white shadow-lg hover:bg-blue-700"
   >
-    <div>
-      <label className="mb-1 block text-sm font-medium">Full Name</label>
-      <input
-        type="text"
-        required
-        placeholder="Enter your full name"
-        className="w-full rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-      />
-    </div>
-
-    <div>
-      <label className="mb-1 block text-sm font-medium">Email Address</label>
-      <input
-        type="email"
-        required
-        placeholder="Enter your email"
-        className="w-full rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-      />
-    </div>
-
-    <div>
-      <label className="mb-1 block text-sm font-medium">Phone Number</label>
-      <input
-        type="tel"
-        required
-        placeholder="Enter your phone number"
-        className="w-full rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-      />
-    </div>
-
-    <div>
-      <label className="mb-1 block text-sm font-medium">Resume URL</label>
-      <input
-        type="url"
-        required
-        placeholder="Paste your resume link"
-        className="w-full rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-      />
-    </div>
-
-    <button
-      type="submit"
-      className="rounded-xl bg-blue-600 px-7 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
-    >
-      Submit Application →
-    </button>
-  </form>
-</section>
-
+    Apply Now →
+  </Link>
+</div>
             </div>
 
             {/* Related Jobs Sidebar */}
